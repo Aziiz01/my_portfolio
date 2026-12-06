@@ -3,15 +3,6 @@ import PropTypes from 'prop-types';
 import { AnimatePresence, motion } from 'framer-motion';
 import { workProjects } from '../../data/workProjects';
 
-const CATEGORY_COLORS = {
-  'Front-End': '#38bdf8',
-  'Back-End': '#22c55e',
-  Database: '#a78bfa',
-  DevOps: '#f59e0b',
-  Tools: '#f97316',
-  AI: '#ec4899'
-};
-
 const explicitCategory = (label, desc) => {
   const text = `${label} ${desc}`.toLowerCase();
   if (['react', 'javascript', 'css', 'html', 'bootstrap', 'tailwind'].some((k) => text.includes(k))) return 'Front-End';

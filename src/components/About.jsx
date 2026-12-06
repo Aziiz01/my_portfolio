@@ -10,11 +10,12 @@ const stats = [
 ];
 
 const facts = [
-  { prefix: '01', text: 'National Engineering Degree in Computer Science — graduated with honors.' },
+  // Education (replaces the former #education timeline; the id keeps old #education links working)
+  { prefix: '01', anchorId: 'education', text: 'National Engineering Degree in Computer Science · ESPRIT School of Engineering · 2020–2025 · Graduated with honors' },
   { prefix: '02', text: 'International experience: Tunisia & Netherlands. Production systems, real users.' },
   { prefix: '03', text: 'Full-stack by default. Obsessive about clean APIs and composable frontends.' },
   { prefix: '04', text: 'Based in Tunisia. Builder mindset. Moves fast, ships deliberately.' },
-  { prefix: '05', text: 'Lately spending most time on backend systems for regulated and structured-data domains — multi-tenant SaaS, audit trails, clean architecture in .NET and the JVM ecosystem.' },
+  { prefix: '05', text: 'Lately spending most time on backend systems for regulated and structured-data domains — multi-tenant SaaS, audit trails, clean architecture in .NET and the JVM ecosystem, and, most recently, a delivery platform live in production on iOS and Android (NestJS + React Native).' },
 ];
 
 const About = () => {
@@ -50,9 +51,10 @@ const About = () => {
             </motion.h2>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
-              {facts.map(({ prefix, text }, i) => (
+              {facts.map(({ prefix, text, anchorId }, i) => (
                 <motion.div
                   key={prefix}
+                  id={anchorId}
                   initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.5 }}
@@ -62,6 +64,7 @@ const About = () => {
                     gap: '16px',
                     padding: '18px 0',
                     borderBottom: '1px solid var(--border-subtle)',
+                    scrollMarginTop: anchorId ? '96px' : undefined,
                   }}
                 >
                   <span
@@ -167,7 +170,7 @@ const About = () => {
                 opacity: 0.6,
               }}
             >
-              // drag to explore tools
+              {'// drag to explore tools'}
             </div>
             <SkillToolsCloud items={skillCloudItems} />
           </motion.div>

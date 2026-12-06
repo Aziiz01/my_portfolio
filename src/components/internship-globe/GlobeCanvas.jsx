@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unknown-property -- react-three-fiber elements take three.js props (position, args, intensity, …) */
 import { Suspense, useMemo, useRef } from 'react';
 import PropTypes from 'prop-types';
 import * as THREE from 'three';

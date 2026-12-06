@@ -1,5 +1,16 @@
 import { motion } from 'framer-motion';
 import { workProjects } from '../data/workProjects';
+import { aloAloo } from '../data/aloAloo';
+import FlagshipProject from './work/FlagshipProject';
+
+// The flagship case study is 01; grid cards continue the numbering after it.
+const FLAGSHIP_COUNT = 1;
+const formatProjectNumber = (n) => String(n).padStart(2, '0');
+
+// Internal links (case study pages) open in the same tab; everything else opens a new one.
+const isInternalLink = (href) => href.startsWith('/');
+const externalLinkProps = { target: '_blank', rel: 'noopener noreferrer' };
+const getLinkProps = (href) => (isInternalLink(href) ? {} : externalLinkProps);
 
 const containerVariants = {
   hidden: {},
@@ -34,6 +45,24 @@ const Work = () => {
           </p>
         </motion.div>
 
+        {/* Flagship case study */}
+        <FlagshipProject project={aloAloo} number={formatProjectNumber(1)} />
+
+        <div
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.6875rem',
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: 'var(--text-muted)',
+            opacity: 0.6,
+            marginTop: '64px',
+            marginBottom: '20px',
+          }}
+        >
+          {'// more projects'}
+        </div>
+
         {/* Projects grid */}
         <motion.div
           variants={containerVariants}
@@ -42,7 +71,7 @@ const Work = () => {
           viewport={{ once: true, amount: 0.05 }}
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
             gap: '20px',
           }}
         >
@@ -68,15 +97,14 @@ const Work = () => {
                   zIndex: 1,
                 }}
               >
-                {String(index + 1).padStart(2, '0')}
+                {formatProjectNumber(index + FLAGSHIP_COUNT + 1)}
               </div>
 
               {/* Image */}
               <div className="project-card__img-wrap">
                 <a
                   href={project.projectLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...getLinkProps(project.projectLink)}
                   aria-label={`${project.title} — open project`}
                   tabIndex={-1}
                 >
@@ -128,18 +156,31 @@ const Work = () => {
                 </div>
 
                 {/* CTA */}
-                <a
-                  href={project.projectLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline"
-                  style={{ height: '36px', fontSize: '0.75rem', padding: '0 14px' }}
-                >
-                  {project.linkLabel}
-                  <span className="material-symbols-rounded" style={{ fontSize: '14px' }} aria-hidden>
-                    arrow_outward
-                  </span>
-                </a>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 14px' }}>
+                  <a
+                    href={project.projectLink}
+                    {...getLinkProps(project.projectLink)}
+                    className="btn btn-outline"
+                    style={{ height: '36px', fontSize: '0.75rem', padding: '0 14px' }}
+                  >
+                    {project.linkLabel}
+                    <span className="material-symbols-rounded" style={{ fontSize: '14px' }} aria-hidden>
+                      {isInternalLink(project.projectLink) ? 'arrow_forward' : 'arrow_outward'}
+                    </span>
+                  </a>
+                  {project.note && (
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.6875rem',
+                        letterSpacing: '0.04em',
+                        color: 'rgba(136,136,136,0.7)',
+                      }}
+                    >
+                      {project.note}
+                    </span>
+                  )}
+                </div>
               </div>
             </motion.article>
           ))}

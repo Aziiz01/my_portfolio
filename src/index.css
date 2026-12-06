@@ -633,48 +633,6 @@ html {
 }
 
 /* ------------------------------------------ *\
- * TIMELINE (Education / Experience)
-\* ------------------------------------------ */
-.timeline-line {
-  position: absolute;
-  left: 20px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, var(--border-subtle) 10%, var(--border-subtle) 90%, transparent);
-}
-
-@media (min-width: 768px) {
-  .timeline-line {
-    left: 160px;
-  }
-}
-
-.timeline-dot {
-  position: absolute;
-  left: 14px;
-  top: 18px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1px solid rgba(0,212,255,0.5);
-  background: rgba(0,212,255,0.1);
-}
-
-@media (min-width: 768px) {
-  .timeline-dot {
-    left: 160px;
-    transform: translateX(-50%);
-  }
-}
-
-.timeline-dot.emphasized {
-  background: rgba(0,212,255,0.25);
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 12px rgba(0,212,255,0.4);
-}
-
-/* ------------------------------------------ *\
  * GLOBE SECTION
 \* ------------------------------------------ */
 .globe-container {

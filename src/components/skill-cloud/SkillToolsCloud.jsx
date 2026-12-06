@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
 import { motion, useReducedMotion } from 'framer-motion';
 import './skill-cloud.css';
 
@@ -228,3 +229,12 @@ export default function SkillToolsCloud({ items }) {
     </div>
   );
 }
+
+SkillToolsCloud.propTypes = {
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      imgSrc: PropTypes.string.isRequired,
+      label: PropTypes.string,
+    })
+  ).isRequired,
+};

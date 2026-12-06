@@ -1,7 +1,9 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import InternshipTooltip from './internship-globe/InternshipTooltip';
+import Recommendation from './recommendation/Recommendation';
 import { internshipLocations } from '../data/internshipLocations';
+import { ipactRecommendation } from '../data/recommendations';
 
 const GlobeCanvas = lazy(() => import('./internship-globe/GlobeCanvas'));
 
@@ -297,6 +299,21 @@ const InternshipGlobe = () => {
 
           </div>
         </motion.div>
+
+        {/* Recommendation from IPACT Consult */}
+        <div style={{ marginTop: '64px' }}>
+          <motion.h3
+            className="section-label"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            style={{ marginBottom: '24px' }}
+          >
+            Recommendation
+          </motion.h3>
+          <Recommendation recommendation={ipactRecommendation} />
+        </div>
 
       </div>
     </section>

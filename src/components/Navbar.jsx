@@ -5,9 +5,8 @@ const NAV_ITEMS = [
   { label: 'Home',        link: '#home',        sectionId: 'home' },
   { label: 'About',       link: '#about',       sectionId: 'about' },
   { label: 'Skills',      link: '#skills',      sectionId: 'skills' },
-  { label: 'Education',   link: '#education',   sectionId: 'education' },
-  { label: 'Internships', link: '#internships', sectionId: 'internships' },
   { label: 'Work',        link: '#work',        sectionId: 'work' },
+  { label: 'Internships', link: '#internships', sectionId: 'internships' },
   { label: 'Contact',     link: '#contact',     sectionId: 'contact', extraClass: 'md:hidden' },
 ];
 

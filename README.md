@@ -9,11 +9,10 @@ Personal portfolio site for Mohamed Aziz Nacib, a Computer Science Engineering g
 | Section | Description |
 |---|---|
 | **Hero** | Animated intro with typewriter role titles, portrait, availability badge, and CTAs (resume download, GitHub, contact) |
-| **About** | Personal background and summary |
+| **About** | Personal background and summary, including education (ESPRIT, 2020–2025, graduated with honors) |
 | **Skills** | Rotating 3D skill cloud with 40+ technologies |
-| **Education** | Timeline of the 5-year engineering program at ESPRIT (2020–2025, graduated with honors), with a Three.js 3D honors scene |
-| **Internship Globe** | Interactive 3D globe with pinned internship locations — Tunisia (IPACT Consult, 2024) and Netherlands (RV Websolutions, 2025) |
-| **Work** | Project cards for shipped projects with live demo links |
+| **Work** | Flagship ALO ALOO case study (traction metrics, highlights, store links), then project cards with live demo links |
+| **Internship Globe** | Interactive 3D globe with pinned internship locations — Tunisia (IPACT Consult, 2024) and Netherlands (RV Websolutions, 2025), plus the IPACT Consult LinkedIn recommendation |
 | **Contact** | EmailJS-powered contact form |
 | **Site Feedback** | Secondary EmailJS feedback form |
 
@@ -21,6 +20,8 @@ Personal portfolio site for Mohamed Aziz Nacib, a Computer Science Engineering g
 
 ## Featured Projects
 
+- **ALO ALOO** (flagship) — Hyperlocal multi-category delivery platform, live in production on iOS and Android. *(React Native / Expo, NestJS, Next.js, Prisma, PostgreSQL, Redis, Mapbox, Firebase, Docker)*
+- **Real-Time AI Interview Assistant** — Windows desktop app that transcribes live call audio and streams context-aware answers grounded in the user's own CV and documents. Built, launched and sold solo. Private source; has its own case study page at `/projects/realtime-assistant`. *(Electron, Next.js, Supabase, Deepgram, Claude API, Vercel)*
 - **disclosure-engine** — Multi-tenant SaaS API for structured financial disclosures. .NET 8, Clean Architecture, EF Core, XBRL parser. *(.NET 8, EF Core, PostgreSQL, MinIO, Docker)*
 - **Flous** — 3D Tunisian dinar visualization. Enter an amount and denomination and watch stacks of bills build in a Three.js scene with GSAP-driven animation. *(React, Three.js, GSAP, Tailwind CSS)*
 - **ResuMatch** — AI-powered résumé vs. job description matcher. Surfaces skill overlap, suggests CV improvements via Hugging Face inference, and includes a LaTeX CV builder with live HTML preview. *(Next.js, TypeScript, Hugging Face)*
@@ -54,7 +55,7 @@ Personal portfolio site for Mohamed Aziz Nacib, a Computer Science Engineering g
 
 | Library | Usage |
 |---|---|
-| Three.js | Internship globe and education honors scene |
+| Three.js | Internship globe |
 | `@react-three/fiber` | React renderer for Three.js |
 | `@react-three/drei` | Camera controls, helpers, and abstractions |
 
@@ -84,28 +85,45 @@ src/
 │   ├── Hero.jsx               # Landing section — typewriter, portrait, CTAs
 │   ├── About.jsx
 │   ├── Skill.jsx              # Skills section shell
-│   ├── EducationSection.jsx   # Timeline + 3D honors scene
-│   ├── InternshipGlobe.jsx    # Lazy-loaded globe section
-│   ├── Work.jsx               # Project cards grid
+│   ├── Work.jsx               # Flagship case study + project cards grid
+│   ├── InternshipGlobe.jsx    # Lazy-loaded globe section + recommendation
 │   ├── Contact.jsx            # EmailJS contact form
 │   ├── SiteFeedback.jsx       # Secondary feedback form
 │   ├── Header.jsx
 │   ├── Navbar.jsx
 │   ├── Footer.jsx
 │   ├── skill-cloud/           # Rotating 3D skill icon cloud + styles
-│   ├── internship-globe/      # GlobeCanvas + InternshipTooltip
-│   └── education/             # TimelineItem, GraduationCard, Honors3D
+│   ├── work/                  # FlagshipProject, TractionStrip, PhoneScreens + styles
+│   ├── recommendation/        # Framed LinkedIn recommendation + styles
+│   ├── case-study/            # Standalone case study page: hero, architecture diagram, screenshots + styles
+│   ├── ApproxValue.jsx        # Stat value that sets a leading "~" in the mono face
+│   └── internship-globe/      # GlobeCanvas + InternshipTooltip
+│
+├── projects/
+│   └── realtime-assistant.jsx # Entry script for /projects/realtime-assistant
+│
+├── hooks/
+│   ├── useAvailableImages.js  # Hides optional media (e.g. app screenshots) until the files exist
+│   └── useScrollToHash.js     # Lands "/#contact"-style deep links on the right section
 │
 └── data/
-    ├── workProjects.js        # Portfolio project definitions (title, description, tags, links, image)
+    ├── aloAloo.js             # Flagship case study content; edit `metrics` to update traction
+    ├── realtimeAssistant.js   # Case study content; edit `results` to update the numbers
+    ├── workProjects.js        # Portfolio project definitions (title, description, tags, links, image, optional note)
+    ├── recommendations.js     # IPACT Consult recommendation (quote, attribution, screenshot)
     ├── skillCloudItems.js     # Skill icons + labels for the cloud
-    ├── educationData.js       # Education timeline entries
     ├── internshipLocations.js # Globe pin data (city, lat/lng, company, tasks)
     ├── siteLinks.js           # Social and external links used across components
     └── emailjsConfig.js       # EmailJS service / template / public-key config
 ```
 
-Static assets live in `public/images/`. Skill logos are under `public/images/official-logos/`.
+Static assets live in `public/images/`. Skill logos are under `public/images/official-logos/`. Case study media lives in `public/projects/<slug>/`.
+
+### Case study pages
+
+The home page is a single-page app with no router. Each case study is its own static HTML entry instead: `projects/<slug>/index.html` (static `<title>`, description, canonical and Open Graph tags, so link previews work without running JS) loads `src/projects/<slug>.jsx`. `vite.config.js` lists every page under `build.rollupOptions.input`, so `npm run build` emits `dist/projects/<slug>/index.html`, which any static host serves at `/projects/<slug>`. The dev and preview servers rewrite the bare path the same way.
+
+To add another case study: copy `projects/realtime-assistant/index.html`, `src/projects/realtime-assistant.jsx` and `src/data/realtimeAssistant.js`, add the page to `input` in `vite.config.js`, and point a `workProjects.js` entry's `projectLink` at `/projects/<slug>` (internal links open in the same tab).
 
 ---
 
@@ -136,9 +154,11 @@ npm run lint
 
 1. **Resume** — Add your CV as `public/resume.pdf` so the Hero "Resume" button works. To use a hosted URL instead, update `SITE_LINKS.resume` in `src/data/siteLinks.js`.
 2. **EmailJS** — Set your service ID, template ID, and public key in `src/data/emailjsConfig.js`.
-3. **SEO / link previews** — If deploying to a custom domain, update:
+3. **SEO / link previews** — The canonical domain is `https://medaziznacib.tech`. If it changes, update:
    - `SITE_ORIGIN` in `src/data/siteLinks.js`
-   - In `index.html`: `link rel="canonical"`, `og:url`, `og:image`, and `twitter:image` (must be absolute URLs)
+   - In `index.html` and each `projects/*/index.html`: `link rel="canonical"`, `og:url`, `og:image`, and `twitter:image` (must be absolute URLs)
+4. **ALO ALOO** — In `src/data/aloAloo.js`, replace `APP_STORE_URL` / `PLAY_STORE_URL` (the store buttons stay hidden until they are real `https://` URLs) and drop app screenshots at `public/images/aloaloo/screen-1.png` … `screen-3.png` (the phone area stays hidden until at least one exists).
+5. **Real-Time AI Interview Assistant** — Update the numbers in `results` in `src/data/realtimeAssistant.js` (marked with a TODO). This is a private commercial product, so keep the page free of external links and brand names.
 
 ---
 

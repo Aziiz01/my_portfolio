@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { motion } from 'framer-motion';
 
 const FormSuccessMessage = ({ message, subtext, onSendAnother, accentColor = 'emerald' }) => {
@@ -98,6 +99,13 @@ const FormSuccessMessage = ({ message, subtext, onSendAnother, accentColor = 'em
       )}
     </motion.div>
   );
+};
+
+FormSuccessMessage.propTypes = {
+  message: PropTypes.node.isRequired,
+  subtext: PropTypes.node,
+  onSendAnother: PropTypes.func,
+  accentColor: PropTypes.oneOf(['emerald', 'sky']),
 };
 
 export default FormSuccessMessage;

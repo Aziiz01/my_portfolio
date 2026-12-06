@@ -4,9 +4,27 @@
  * Note: There is no public GitHub repository named "Recruiter" on github.com/Aziiz01.
  * **ResuMatch** is the project that matches résumés to job postings (recruiting / hiring workflow).
  * Sources: README.md in Aziiz01/ResuMatch and Aziiz01/Flous.
+ *
+ * Optional per-project fields:
+ *  - `note`: small muted line under the CTA.
+ *  - an internal `projectLink` (starting with "/") opens in the same tab with a forward arrow.
  */
 
+import { realtimeAssistant } from './realtimeAssistant';
+
 export const workProjects = [
+  {
+    // Commercial product: no source or external link, so the card points to its own case study page.
+    imgSrc: realtimeAssistant.demo.src,
+    title: realtimeAssistant.title,
+    description:
+      "Windows desktop app that captures live call audio, transcribes it in real time, and streams context-aware answers grounded in the user's own CV and documents. Built, launched and sold solo in Tunisia.",
+    tags: realtimeAssistant.tags,
+    projectLink: `/projects/${realtimeAssistant.slug}`,
+    linkLabel: 'Case study',
+    note: realtimeAssistant.sourceNote,
+    imgStyle: { objectPosition: 'top' },
+  },
   {
     // TODO: add screenshot once Day 2 ships — drop the file at public/images/projects/disclosure-engine.png
     imgSrc: '/images/projects/disclosure.gif',

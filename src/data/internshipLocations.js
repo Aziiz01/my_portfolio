@@ -1,3 +1,5 @@
+import { SITE_LINKS } from './siteLinks';
+
 export const internshipLocations = [
   {
     id: 'tn-2023',
@@ -9,13 +11,9 @@ export const internshipLocations = [
     company: 'IPACT Consult',
     title: 'Full-Stack Developer Intern',
     year: '2024',
-    badges: [
-      { text: 'Personally recommended by the CEO of IPACT Consult on LinkedIn', icon: 'linkedin' }
-    ],
-    link: 'https://www.linkedin.com/in/mohamed-aziz-nacib/details/recommendations/',
+    // The full LinkedIn recommendation is shown below the globe (see data/recommendations.js).
+    link: SITE_LINKS.linkedinRecommendations,
     tasks: [
-               'Personally recommended by the CEO of IPACT Consult on LinkedIn for technical ownership, autonomy, and collaboration',
-
       'Developed features within a microservice-oriented Node.js backend and integrated them into React single-page applications',
       'Improved frontend performance by 30% through optimized rendering and API data handling',
       'Built and maintained CI/CD pipelines using Jenkins and Docker',

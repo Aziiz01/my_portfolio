@@ -1,0 +1,206 @@
+/* ------------------------------------------ *\
+ * RECOMMENDATION (Internships section)
+\* ------------------------------------------ */
+
+.recommendation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+/* Keep the wide, pannable screenshot from stretching the grid track */
+.recommendation > * { min-width: 0; }
+
+@media (min-width: 1024px) {
+  .recommendation {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: 44px;
+    align-items: center;
+  }
+}
+
+/* Framed screenshot ------------------------ */
+.recommendation__shot {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-1);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.recommendation__shot:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 32px var(--glow-cyan), 0 20px 50px rgba(0,0,0,0.5);
+  transform: translateY(-3px);
+}
+
+.recommendation__shot:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+/* Window chrome, same motif as the skills terminal */
+.recommendation__chrome {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+}
+
+.recommendation__chrome-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.recommendation__chrome-label {
+  flex: 1;
+  min-width: 0;
+  margin-left: 8px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.recommendation__chrome-icon {
+  font-size: 15px;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
+.recommendation__shot:hover .recommendation__chrome-icon { color: var(--accent-cyan); }
+
+/* White matte so the light LinkedIn capture sits cleanly in the dark frame */
+.recommendation__viewport {
+  display: block;
+  background: #ffffff;
+}
+
+.recommendation__viewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.recommendation__hint {
+  display: none;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: rgba(136,136,136,0.6);
+}
+
+/*
+ * Small screens: the capture is ~2.4:1, so shrinking it to the column width makes the text
+ * unreadable. Keep it at a legible width and let it pan horizontally instead.
+ */
+@media (max-width: 639px) {
+  .recommendation__viewport {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .recommendation__viewport img {
+    width: 700px;
+    max-width: none;
+  }
+
+  .recommendation__hint { display: block; }
+}
+
+/* Quote ------------------------------------ */
+.recommendation__body { position: relative; }
+
+.recommendation__mark {
+  display: block;
+  height: 34px;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-cyan);
+  opacity: 0.4;
+}
+
+.recommendation__figure { margin: 0; }
+
+.recommendation__quote {
+  margin: 0;
+}
+
+.recommendation__quote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.recommendation__author {
+  display: grid;
+  gap: 4px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.recommendation__author-name {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.recommendation__author-role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.recommendation__author-context {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: rgba(136,136,136,0.6);
+}
+
+.recommendation__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-cyan);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.recommendation__link .material-symbols-rounded {
+  font-size: 15px;
+  transition: transform 0.25s ease;
+}
+
+.recommendation__link:hover { color: var(--accent-teal); }
+
+.recommendation__link:hover .material-symbols-rounded { transform: translate(2px, -2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .recommendation__shot,
+  .recommendation__shot:hover { transition: none; transform: none; }
+}

@@ -19,11 +19,13 @@ import Work from './components/Work';
 import Contact from './components/Contact';
 import SiteFeedback from './components/SiteFeedback';
 import Footer from './components/Footer';
-import EducationSection from './components/EducationSection';
+import useScrollToHash from './hooks/useScrollToHash';
 
 const InternshipGlobe = lazy(() => import('./components/InternshipGlobe'));
 
 const App = () => {
+  useScrollToHash();
+
   useGSAP(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
@@ -80,11 +82,10 @@ const App = () => {
         <Hero />
         <About />
         <Skill />
-        <EducationSection />
+        <Work />
         <Suspense fallback={null}>
           <InternshipGlobe />
         </Suspense>
-        <Work />
         <Contact />
         <SiteFeedback />
       </main>

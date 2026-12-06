@@ -5,8 +5,8 @@ const sitemap = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Education', href: '#education' },
   { label: 'Work', href: '#work' },
+  { label: 'Internships', href: '#internships' },
   { label: 'Contact', href: '#contact' },
 ];
 

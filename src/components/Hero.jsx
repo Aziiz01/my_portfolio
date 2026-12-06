@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './hero.css';
 import { motion } from 'framer-motion';
 import { SITE_LINKS } from '../data/siteLinks';
+import { aloAloo } from '../data/aloAloo';
 
 const TITLES = [
   'Full-Stack Engineer',
@@ -168,12 +169,23 @@ const Hero = () => {
                 lineHeight: 1.8,
                 color: 'var(--text-muted)',
                 maxWidth: '44ch',
-                marginBottom: '36px',
+                marginBottom: '20px',
               }}
             >
               CS Engineering graduate — ESPRIT, Tunisia. International experience across Tunisia
               &amp; the Netherlands. Building scalable web systems with precision.
             </motion.p>
+
+            {/* Current project chip → flagship case study */}
+            <motion.div variants={stagger.item} style={{ marginBottom: '32px' }}>
+              <a href={`#${aloAloo.id}`} className="now-chip">
+                <span className="now-chip__dot" aria-hidden />
+                <span>
+                  <span className="now-chip__label">Now:</span> ALO ALOO, live in Tunis
+                </span>
+                <span className="now-chip__arrow" aria-hidden>→</span>
+              </a>
+            </motion.div>
 
             {/* CTAs */}
             <motion.div
