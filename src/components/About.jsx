@@ -3,7 +3,7 @@ import SkillToolsCloud from './skill-cloud/SkillToolsCloud';
 import { skillCloudItems } from '../data/skillCloudItems';
 
 const stats = [
-  { value: '2', label: 'Products live' },
+  { value: '3', label: 'Products live' },
   { value: '3+', label: 'Years building' },
   { value: '2', label: 'Countries worked in' },
   { value: '5yr', label: 'Engineering program' },

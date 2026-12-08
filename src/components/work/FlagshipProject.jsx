@@ -28,6 +28,9 @@ const FlagshipProject = ({ project, number }) => {
   const links = project.links.filter(({ href }) => isRenderableLink(href));
   const hasScreens = screens.length > 0;
   const titleId = `${project.id}-title`;
+  const hasHighlights = project.highlights.length > 0;
+  // A client's internal tool may have no visual at all: the intro is then text only.
+  const introVariant = project.video ? ' flagship__intro--video' : project.logo ? '' : ' flagship__intro--text';
 
   return (
     <motion.article
@@ -57,10 +60,12 @@ const FlagshipProject = ({ project, number }) => {
         </div>
 
         {/* Identity */}
-        <div className={`flagship__intro${project.video ? ' flagship__intro--video' : ''}`}>
+        <div className={`flagship__intro${introVariant}`}>
           <div className="flagship__identity">
             <h3 id={titleId} className="flagship__name">{project.name}</h3>
-            <p className="flagship__tagline" lang={project.taglineLang}>{project.tagline}</p>
+            {project.tagline && (
+              <p className="flagship__tagline" lang={project.taglineLang}>{project.tagline}</p>
+            )}
             <p className="flagship__subline">{project.subline}</p>
 
             <dl className="flagship__meta">
@@ -92,11 +97,12 @@ const FlagshipProject = ({ project, number }) => {
             )}
           </div>
 
-          {project.video ? (
+          {project.video && (
             <div className="flagship__brand flagship__brand--video">
               <FlagshipVideo video={project.video} />
             </div>
-          ) : (
+          )}
+          {!project.video && project.logo && (
             <div className="flagship__brand" aria-hidden>
               <picture>
                 <source srcSet={project.logo.webp} type="image/webp" />
@@ -120,12 +126,16 @@ const FlagshipProject = ({ project, number }) => {
           <div>
             <p className="flagship__summary">{project.summary}</p>
 
-            <h4 className="flagship__label">Highlights</h4>
-            <ul className="flagship__highlights">
-              {project.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
+            {hasHighlights && (
+              <>
+                <h4 className="flagship__label">Highlights</h4>
+                <ul className="flagship__highlights">
+                  {project.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </>
+            )}
 
             <h4 className="flagship__label">Stack</h4>
             <div className="flagship__tags">
@@ -147,13 +157,13 @@ FlagshipProject.propTypes = {
   project: PropTypes.shape({
     id: PropTypes.string.isRequired,
     name: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired,
+    tagline: PropTypes.string,
     taglineLang: PropTypes.string,
     subline: PropTypes.string.isRequired,
     status: PropTypes.string.isRequired,
     role: PropTypes.string.isRequired,
     period: PropTypes.string.isRequired,
-    // One visual per block: a silent product loop, or else the logo.
+    // At most one visual per block: a silent product loop, or else the logo; neither for a text-only block.
     video: PropTypes.shape({
       src: PropTypes.string.isRequired,
       poster: PropTypes.string.isRequired,

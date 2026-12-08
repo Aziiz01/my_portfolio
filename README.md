@@ -11,7 +11,7 @@ Personal portfolio site for Mohamed Aziz Nacib, a Computer Science Engineering g
 | **Hero** | Intro with a fixed terminal-style tagline, portrait, availability badge, and CTAs (resume download, GitHub, contact) |
 | **About** | Personal background and summary, including education (ESPRIT, 2020–2025, graduated with honors) |
 | **Skills** | Rotating 3D skill cloud with 40+ technologies |
-| **Work** | Two featured case studies (01 real-time AI interview assistant with a product loop, 02 ALO ALOO), then a compact "earlier work" list |
+| **Work** | Three featured case studies (01 real-time AI interview assistant with a product loop, 02 ALO ALOO, 03 GS Dépôt, text only), then a compact "earlier work" list |
 | **Internship Globe** | Interactive 3D globe with pinned internship locations — Tunisia (IPACT Consult, 2024) and Netherlands (RV Websolutions, 2025), plus the IPACT Consult LinkedIn recommendation |
 | **Contact** | EmailJS-powered contact form |
 
@@ -19,8 +19,9 @@ Personal portfolio site for Mohamed Aziz Nacib, a Computer Science Engineering g
 
 ## Featured Projects
 
-- **ALO ALOO** (featured 02) — Hyperlocal multi-category delivery platform, live in production on iOS and Android. *(React Native / Expo, NestJS, Next.js, Prisma, PostgreSQL, Redis, Mapbox, Firebase, Docker)*
 - **Real-Time AI Interview Assistant** (featured 01) — Windows desktop app that transcribes live call audio and streams context-aware answers grounded in the user's own CV and documents. Built, launched and sold solo. Private source; has its own case study page at `/projects/realtime-assistant`. *(Electron, Next.js, Supabase, Deepgram, Claude API, Vercel)*
+- **ALO ALOO** (featured 02) — Hyperlocal multi-category delivery platform, live in production on iOS and Android. *(React Native / Expo, NestJS, Next.js, Prisma, PostgreSQL, Redis, Mapbox, Firebase, Docker)*
+- **GS Dépôt** (featured 03) — Warehouse picking dashboard for a client's depot: reads the invoice PDFs from the client's invoicing software (no API), matches product references against its own catalogue, and gives the team pick lists sorted by floor and shelf on their phones. Client's internal tool, shown text only. *(Next.js, Prisma, PostgreSQL, Docker)*
 - **disclosure-engine** — Multi-tenant SaaS API for structured financial disclosures. .NET 8, Clean Architecture, EF Core, XBRL parser. *(.NET 8, EF Core, PostgreSQL, MinIO, Docker)*
 - **Flous** — 3D Tunisian dinar visualization. Enter an amount and denomination and watch stacks of bills build in a Three.js scene with GSAP-driven animation. *(React, Three.js, GSAP, Tailwind CSS)*
 - **ResuMatch** — AI-powered résumé vs. job description matcher. Surfaces skill overlap, suggests CV improvements via Hugging Face inference, and includes a LaTeX CV builder with live HTML preview. *(Next.js, TypeScript, Hugging Face)*
@@ -84,7 +85,7 @@ src/
 │   ├── Hero.jsx               # Landing section — typewriter, portrait, CTAs
 │   ├── About.jsx
 │   ├── Skill.jsx              # Skills section shell
-│   ├── Work.jsx               # Flagship case study + project cards grid
+│   ├── Work.jsx               # Featured case studies 01–03 + earlier-work list
 │   ├── InternshipGlobe.jsx    # Lazy-loaded globe section + recommendation
 │   ├── Contact.jsx            # EmailJS contact form
 │   ├── Header.jsx
@@ -107,6 +108,7 @@ src/
 └── data/
     ├── aloAloo.js             # Featured case study 02; edit `metrics` to update traction
     ├── realtimeAssistantFeatured.js # Featured case study 01 (block on the home page); edit `metrics` there
+    ├── gsDepot.js             # Featured case study 03 (client's internal tool: text only, no screenshots or links)
     ├── realtimeAssistant.js   # Case study content; edit `results` to update the numbers
     ├── workProjects.js        # "Earlier work" list (name, one-line summary, link; tags feed the skill map)
     ├── recommendations.js     # IPACT Consult recommendation (quote, attribution, screenshot)

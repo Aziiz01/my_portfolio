@@ -2,11 +2,12 @@ import { motion } from 'framer-motion';
 import { workProjects } from '../data/workProjects';
 import { aloAloo } from '../data/aloAloo';
 import { realtimeAssistantFeatured } from '../data/realtimeAssistantFeatured';
+import { gsDepot } from '../data/gsDepot';
 import FlagshipProject from './work/FlagshipProject';
 import './work/earlier-work.css';
 
 // Featured case studies, in display order; numbered 01, 02, …
-const FEATURED_PROJECTS = [realtimeAssistantFeatured, aloAloo];
+const FEATURED_PROJECTS = [realtimeAssistantFeatured, aloAloo, gsDepot];
 const formatProjectNumber = (n) => String(n).padStart(2, '0');
 
 const listVariants = {

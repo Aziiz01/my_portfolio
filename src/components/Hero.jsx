@@ -137,9 +137,10 @@ const Hero = () => {
                 marginBottom: '20px',
               }}
             >
-              Two products live in 2026: a real-time AI interview assistant I founded, and a
-              delivery platform doing 30 to 50 orders a day. ESPRIT engineering graduate, with a
-              year of work in the Netherlands.
+              Three products live in 2026: a real-time AI interview assistant I founded, a
+              delivery platform doing 30 to 50 orders a day, and a warehouse picking tool for a
+              client&apos;s depot. ESPRIT engineering graduate, with a year of work in the
+              Netherlands.
             </motion.p>
 
             {/* Current project chip → flagship case study */}
@@ -299,7 +300,7 @@ const Hero = () => {
                 boxShadow: '0 0 24px rgba(0,212,255,0.12)',
               }}
             >
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: 'var(--accent-cyan)', letterSpacing: '0.1em' }}>2 PRODUCTS</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: 'var(--accent-cyan)', letterSpacing: '0.1em' }}>3 PRODUCTS</div>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>live</div>
             </motion.div>
 
