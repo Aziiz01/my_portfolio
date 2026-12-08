@@ -1,43 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import './hero.css';
 import { motion } from 'framer-motion';
 import { SITE_LINKS } from '../data/siteLinks';
 import { aloAloo } from '../data/aloAloo';
 
-const TITLES = [
-  'Full-Stack Engineer',
-  'Systems Builder',
-  'Web Application Dev',
-  'CS Engineering Grad',
-];
-
-const useTypewriter = (texts, speed = 60, pause = 2000) => {
-  const [display, setDisplay] = useState('');
-  const [textIdx, setTextIdx] = useState(0);
-  const [charIdx, setCharIdx] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = texts[textIdx];
-    let timeout;
-
-    if (!deleting && charIdx < current.length) {
-      timeout = setTimeout(() => setCharIdx((c) => c + 1), speed);
-    } else if (!deleting && charIdx === current.length) {
-      timeout = setTimeout(() => setDeleting(true), pause);
-    } else if (deleting && charIdx > 0) {
-      timeout = setTimeout(() => setCharIdx((c) => c - 1), speed / 2);
-    } else if (deleting && charIdx === 0) {
-      setDeleting(false);
-      setTextIdx((i) => (i + 1) % texts.length);
-    }
-
-    setDisplay(current.slice(0, charIdx));
-    return () => clearTimeout(timeout);
-  }, [charIdx, deleting, textIdx, texts, speed, pause]);
-
-  return display;
-};
+const TAGLINE = 'I build and ship complete products, solo.';
 
 const stagger = {
   container: {
@@ -51,7 +18,6 @@ const stagger = {
 };
 
 const Hero = () => {
-  const title = useTypewriter(TITLES, 55, 2200);
   const heroRef = useRef(null);
 
   return (
@@ -138,10 +104,9 @@ const Hero = () => {
               <span className="glitch-text">Software</span>
               <br />
               <span style={{ color: 'var(--accent-cyan)' }}>Engineer</span>
-              <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}> &amp;</span>
             </motion.h2>
 
-            {/* Typewriter subtitle */}
+            {/* Fixed tagline (terminal style) */}
             <motion.div
               variants={stagger.item}
               style={{
@@ -156,7 +121,7 @@ const Hero = () => {
               }}
             >
               <span style={{ color: 'var(--accent-teal)', marginRight: '8px' }}>{'>'}</span>
-              <span>{title}</span>
+              <span>{TAGLINE}</span>
               <span className="typewriter-cursor" />
             </motion.div>
 
@@ -172,8 +137,9 @@ const Hero = () => {
                 marginBottom: '20px',
               }}
             >
-              CS Engineering graduate — ESPRIT, Tunisia. International experience across Tunisia
-              &amp; the Netherlands. Building scalable web systems with precision.
+              Two products live in 2026: a real-time AI interview assistant I founded, and a
+              delivery platform doing 30 to 50 orders a day. ESPRIT engineering graduate, with a
+              year of work in the Netherlands.
             </motion.p>
 
             {/* Current project chip → flagship case study */}
@@ -333,8 +299,8 @@ const Hero = () => {
                 boxShadow: '0 0 24px rgba(0,212,255,0.12)',
               }}
             >
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: 'var(--accent-cyan)', letterSpacing: '0.1em' }}>15+ PROJECTS</div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>shipped</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: 'var(--accent-cyan)', letterSpacing: '0.1em' }}>2 PRODUCTS</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>live</div>
             </motion.div>
 
             <motion.div

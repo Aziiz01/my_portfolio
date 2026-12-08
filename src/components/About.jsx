@@ -3,7 +3,7 @@ import SkillToolsCloud from './skill-cloud/SkillToolsCloud';
 import { skillCloudItems } from '../data/skillCloudItems';
 
 const stats = [
-  { value: '15+', label: 'Projects shipped' },
+  { value: '2', label: 'Products live' },
   { value: '3+', label: 'Years building' },
   { value: '2', label: 'Countries worked in' },
   { value: '5yr', label: 'Engineering program' },
@@ -15,7 +15,7 @@ const facts = [
   { prefix: '02', text: 'International experience: Tunisia & Netherlands. Production systems, real users.' },
   { prefix: '03', text: 'Full-stack by default. Obsessive about clean APIs and composable frontends.' },
   { prefix: '04', text: 'Based in Tunisia. Builder mindset. Moves fast, ships deliberately.' },
-  { prefix: '05', text: 'Lately spending most time on backend systems for regulated and structured-data domains — multi-tenant SaaS, audit trails, clean architecture in .NET and the JVM ecosystem, and, most recently, a delivery platform live in production on iOS and Android (NestJS + React Native).' },
+  { prefix: '05', text: 'Lately: building and shipping complete products alone, from the first screen to the first paying customer.' },
 ];
 
 const About = () => {

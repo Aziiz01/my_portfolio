@@ -4,20 +4,28 @@ import { motion, useInView } from 'framer-motion';
 import { useAvailableImages } from '../../hooks/useAvailableImages';
 import TractionStrip from './TractionStrip';
 import PhoneScreens from './PhoneScreens';
+import FlagshipVideo from './FlagshipVideo';
 import './flagship.css';
 
 const EASE_OUT = [0.22, 1, 0.36, 1];
 // Start probing for screenshots a little before the block scrolls into view.
 const SCREEN_PROBE_MARGIN = '600px 0px';
 
+// Stable fallback so useAvailableImages does not re-probe on every render.
+const NO_SCREENS = [];
+
 const isExternalUrl = (href) => /^https?:\/\//i.test(href);
+// Site-relative links (case study pages) open in the same tab.
+const isInternalUrl = (href) => href.startsWith('/') && !href.startsWith('//');
+const isRenderableLink = (href) => isExternalUrl(href) || isInternalUrl(href);
+const externalLinkProps = { target: '_blank', rel: 'noopener noreferrer' };
 
 const FlagshipProject = ({ project, number }) => {
   const articleRef = useRef(null);
   const isNearViewport = useInView(articleRef, { once: true, margin: SCREEN_PROBE_MARGIN });
-  const screens = useAvailableImages(project.screens, isNearViewport);
+  const screens = useAvailableImages(project.screens ?? NO_SCREENS, isNearViewport);
 
-  const links = project.links.filter(({ href }) => isExternalUrl(href));
+  const links = project.links.filter(({ href }) => isRenderableLink(href));
   const hasScreens = screens.length > 0;
   const titleId = `${project.id}-title`;
 
@@ -49,7 +57,7 @@ const FlagshipProject = ({ project, number }) => {
         </div>
 
         {/* Identity */}
-        <div className="flagship__intro">
+        <div className={`flagship__intro${project.video ? ' flagship__intro--video' : ''}`}>
           <div className="flagship__identity">
             <h3 id={titleId} className="flagship__name">{project.name}</h3>
             <p className="flagship__tagline" lang={project.taglineLang}>{project.tagline}</p>
@@ -66,37 +74,43 @@ const FlagshipProject = ({ project, number }) => {
               </div>
             </dl>
 
-            {links.length > 0 && (
+            {(links.length > 0 || project.note) && (
               <div className="flagship__links">
                 {links.map(({ label, href, icon, primary }) => (
                   <a
                     key={label}
                     href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(isExternalUrl(href) ? externalLinkProps : {})}
                     className={`btn ${primary ? 'btn-primary' : 'btn-outline'}`}
                   >
                     {label}
                     <span className="material-symbols-rounded" aria-hidden>{icon}</span>
                   </a>
                 ))}
+                {project.note && <span className="flagship__note">{project.note}</span>}
               </div>
             )}
           </div>
 
-          <div className="flagship__brand" aria-hidden>
-            <picture>
-              <source srcSet={project.logo.webp} type="image/webp" />
-              <img
-                src={project.logo.src}
-                width={project.logo.width}
-                height={project.logo.height}
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </div>
+          {project.video ? (
+            <div className="flagship__brand flagship__brand--video">
+              <FlagshipVideo video={project.video} />
+            </div>
+          ) : (
+            <div className="flagship__brand" aria-hidden>
+              <picture>
+                <source srcSet={project.logo.webp} type="image/webp" />
+                <img
+                  src={project.logo.src}
+                  width={project.logo.width}
+                  height={project.logo.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+          )}
         </div>
 
         <TractionStrip metrics={project.metrics} caption={project.metricsCaption} />
@@ -139,12 +153,20 @@ FlagshipProject.propTypes = {
     status: PropTypes.string.isRequired,
     role: PropTypes.string.isRequired,
     period: PropTypes.string.isRequired,
+    // One visual per block: a silent product loop, or else the logo.
+    video: PropTypes.shape({
+      src: PropTypes.string.isRequired,
+      poster: PropTypes.string.isRequired,
+      width: PropTypes.number.isRequired,
+      height: PropTypes.number.isRequired,
+      alt: PropTypes.string.isRequired,
+    }),
     logo: PropTypes.shape({
       src: PropTypes.string.isRequired,
       webp: PropTypes.string,
       width: PropTypes.number.isRequired,
       height: PropTypes.number.isRequired,
-    }).isRequired,
+    }),
     links: PropTypes.arrayOf(
       PropTypes.shape({
         label: PropTypes.string.isRequired,
@@ -153,8 +175,14 @@ FlagshipProject.propTypes = {
         primary: PropTypes.bool,
       })
     ).isRequired,
+    note: PropTypes.string,
     summary: PropTypes.string.isRequired,
-    metrics: PropTypes.objectOf(PropTypes.string).isRequired,
+    metrics: PropTypes.arrayOf(
+      PropTypes.shape({
+        value: PropTypes.string.isRequired,
+        label: PropTypes.string.isRequired,
+      })
+    ).isRequired,
     metricsCaption: PropTypes.string,
     highlights: PropTypes.arrayOf(PropTypes.string).isRequired,
     tags: PropTypes.arrayOf(PropTypes.string).isRequired,
@@ -163,7 +191,7 @@ FlagshipProject.propTypes = {
         src: PropTypes.string.isRequired,
         alt: PropTypes.string.isRequired,
       })
-    ).isRequired,
+    ),
   }).isRequired,
 };
 

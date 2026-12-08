@@ -8,20 +8,19 @@ Personal portfolio site for Mohamed Aziz Nacib, a Computer Science Engineering g
 
 | Section | Description |
 |---|---|
-| **Hero** | Animated intro with typewriter role titles, portrait, availability badge, and CTAs (resume download, GitHub, contact) |
+| **Hero** | Intro with a fixed terminal-style tagline, portrait, availability badge, and CTAs (resume download, GitHub, contact) |
 | **About** | Personal background and summary, including education (ESPRIT, 2020–2025, graduated with honors) |
 | **Skills** | Rotating 3D skill cloud with 40+ technologies |
-| **Work** | Flagship ALO ALOO case study (traction metrics, highlights, store links), then project cards with live demo links |
+| **Work** | Two featured case studies (01 real-time AI interview assistant with a product loop, 02 ALO ALOO), then a compact "earlier work" list |
 | **Internship Globe** | Interactive 3D globe with pinned internship locations — Tunisia (IPACT Consult, 2024) and Netherlands (RV Websolutions, 2025), plus the IPACT Consult LinkedIn recommendation |
 | **Contact** | EmailJS-powered contact form |
-| **Site Feedback** | Secondary EmailJS feedback form |
 
 ---
 
 ## Featured Projects
 
-- **ALO ALOO** (flagship) — Hyperlocal multi-category delivery platform, live in production on iOS and Android. *(React Native / Expo, NestJS, Next.js, Prisma, PostgreSQL, Redis, Mapbox, Firebase, Docker)*
-- **Real-Time AI Interview Assistant** — Windows desktop app that transcribes live call audio and streams context-aware answers grounded in the user's own CV and documents. Built, launched and sold solo. Private source; has its own case study page at `/projects/realtime-assistant`. *(Electron, Next.js, Supabase, Deepgram, Claude API, Vercel)*
+- **ALO ALOO** (featured 02) — Hyperlocal multi-category delivery platform, live in production on iOS and Android. *(React Native / Expo, NestJS, Next.js, Prisma, PostgreSQL, Redis, Mapbox, Firebase, Docker)*
+- **Real-Time AI Interview Assistant** (featured 01) — Windows desktop app that transcribes live call audio and streams context-aware answers grounded in the user's own CV and documents. Built, launched and sold solo. Private source; has its own case study page at `/projects/realtime-assistant`. *(Electron, Next.js, Supabase, Deepgram, Claude API, Vercel)*
 - **disclosure-engine** — Multi-tenant SaaS API for structured financial disclosures. .NET 8, Clean Architecture, EF Core, XBRL parser. *(.NET 8, EF Core, PostgreSQL, MinIO, Docker)*
 - **Flous** — 3D Tunisian dinar visualization. Enter an amount and denomination and watch stacks of bills build in a Three.js scene with GSAP-driven animation. *(React, Three.js, GSAP, Tailwind CSS)*
 - **ResuMatch** — AI-powered résumé vs. job description matcher. Surfaces skill overlap, suggests CV improvements via Hugging Face inference, and includes a LaTeX CV builder with live HTML preview. *(Next.js, TypeScript, Hugging Face)*
@@ -88,12 +87,11 @@ src/
 │   ├── Work.jsx               # Flagship case study + project cards grid
 │   ├── InternshipGlobe.jsx    # Lazy-loaded globe section + recommendation
 │   ├── Contact.jsx            # EmailJS contact form
-│   ├── SiteFeedback.jsx       # Secondary feedback form
 │   ├── Header.jsx
 │   ├── Navbar.jsx
 │   ├── Footer.jsx
 │   ├── skill-cloud/           # Rotating 3D skill icon cloud + styles
-│   ├── work/                  # FlagshipProject, TractionStrip, PhoneScreens + styles
+│   ├── work/                  # FlagshipProject (featured block), FlagshipVideo, TractionStrip, PhoneScreens + styles
 │   ├── recommendation/        # Framed LinkedIn recommendation + styles
 │   ├── case-study/            # Standalone case study page: hero, architecture diagram, screenshots + styles
 │   ├── ApproxValue.jsx        # Stat value that sets a leading "~" in the mono face
@@ -107,9 +105,10 @@ src/
 │   └── useScrollToHash.js     # Lands "/#contact"-style deep links on the right section
 │
 └── data/
-    ├── aloAloo.js             # Flagship case study content; edit `metrics` to update traction
+    ├── aloAloo.js             # Featured case study 02; edit `metrics` to update traction
+    ├── realtimeAssistantFeatured.js # Featured case study 01 (block on the home page); edit `metrics` there
     ├── realtimeAssistant.js   # Case study content; edit `results` to update the numbers
-    ├── workProjects.js        # Portfolio project definitions (title, description, tags, links, image, optional note)
+    ├── workProjects.js        # "Earlier work" list (name, one-line summary, link; tags feed the skill map)
     ├── recommendations.js     # IPACT Consult recommendation (quote, attribution, screenshot)
     ├── skillCloudItems.js     # Skill icons + labels for the cloud
     ├── internshipLocations.js # Globe pin data (city, lat/lng, company, tasks)
@@ -123,7 +122,7 @@ Static assets live in `public/images/`. Skill logos are under `public/images/off
 
 The home page is a single-page app with no router. Each case study is its own static HTML entry instead: `projects/<slug>/index.html` (static `<title>`, description, canonical and Open Graph tags, so link previews work without running JS) loads `src/projects/<slug>.jsx`. `vite.config.js` lists every page under `build.rollupOptions.input`, so `npm run build` emits `dist/projects/<slug>/index.html`, which any static host serves at `/projects/<slug>`. The dev and preview servers rewrite the bare path the same way.
 
-To add another case study: copy `projects/realtime-assistant/index.html`, `src/projects/realtime-assistant.jsx` and `src/data/realtimeAssistant.js`, add the page to `input` in `vite.config.js`, and point a `workProjects.js` entry's `projectLink` at `/projects/<slug>` (internal links open in the same tab).
+To add another case study: copy `projects/realtime-assistant/index.html`, `src/projects/realtime-assistant.jsx` and `src/data/realtimeAssistant.js`, add the page to `input` in `vite.config.js`, and add a featured data module whose `links` point at `/projects/<slug>` (internal links open in the same tab), listed in `FEATURED_PROJECTS` in `src/components/Work.jsx`.
 
 ---
 
@@ -158,7 +157,7 @@ npm run lint
    - `SITE_ORIGIN` in `src/data/siteLinks.js`
    - In `index.html` and each `projects/*/index.html`: `link rel="canonical"`, `og:url`, `og:image`, and `twitter:image` (must be absolute URLs)
 4. **ALO ALOO** — In `src/data/aloAloo.js`, replace `APP_STORE_URL` / `PLAY_STORE_URL` (the store buttons stay hidden until they are real `https://` URLs) and drop app screenshots at `public/images/aloaloo/screen-1.png` … `screen-3.png` (the phone area stays hidden until at least one exists).
-5. **Real-Time AI Interview Assistant** — Update the numbers in `results` in `src/data/realtimeAssistant.js` (marked with a TODO). This is a private commercial product, so keep the page free of external links and brand names.
+5. **Real-Time AI Interview Assistant** — Update the numbers in `results` in `src/data/realtimeAssistant.js` (marked with a TODO) and in `metrics` in `src/data/realtimeAssistantFeatured.js`. This is a private commercial product, so keep the page free of external links and brand names. To swap the home-page loop, overwrite `public/projects/realtime-assistant/assistant-loop.mp4` and `assistant-loop-poster.webp` with files of the same name (16:7); no code change is needed.
 
 ---
 

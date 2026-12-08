@@ -1,17 +1,10 @@
 /**
- * ALO ALOO: flagship case study shown at the top of #work (project 01).
+ * ALO ALOO: featured case study 02 in #work.
  *
- * Edit `metrics` as traction grows; labels live in METRIC_LABELS so only values change here.
+ * Edit the `metrics` values as traction grows.
  * Link buttons render only when `href` is an absolute http(s) URL, so the store buttons
  * stay hidden until the placeholders below are replaced with the real listing URLs.
  */
-
-export const METRIC_LABELS = [
-  { key: 'ordersPerDay', label: 'Orders per day' },
-  { key: 'dailyVisitors', label: 'Daily visitors' },
-  { key: 'activeDrivers', label: 'Active drivers' },
-  { key: 'zones', label: 'Zones covered' },
-];
 
 export const aloAloo = {
   id: 'aloaloo',
@@ -41,12 +34,12 @@ export const aloAloo = {
   summary:
     "Glovo-style delivery platform serving Mourouj 1–6 (Tunis). Food, flowers, and parcels from one cart and one courier, with live courier tracking and cash on delivery. I designed and built the whole system end to end: iOS and Android apps, backend, admin panel, and infrastructure. It's now running in production with real customers, merchants, and drivers.",
 
-  metrics: {
-    ordersPerDay: '30–50',
-    dailyVisitors: '~700–2K',
-    activeDrivers: '7–10',
-    zones: '6',
-  },
+  metrics: [
+    { value: '30–50', label: 'Orders per day' },
+    { value: '~700–2K', label: 'Daily visitors' },
+    { value: '7–10', label: 'Active drivers' },
+    { value: '6', label: 'Zones covered' },
+  ],
   metricsCaption: 'Live figures · Mourouj, Tunis · growing',
 
   highlights: [

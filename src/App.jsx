@@ -17,7 +17,6 @@ import About from './components/About';
 import Skill from './components/Skill';
 import Work from './components/Work';
 import Contact from './components/Contact';
-import SiteFeedback from './components/SiteFeedback';
 import Footer from './components/Footer';
 import useScrollToHash from './hooks/useScrollToHash';
 
@@ -87,7 +86,6 @@ const App = () => {
           <InternshipGlobe />
         </Suspense>
         <Contact />
-        <SiteFeedback />
       </main>
       <Footer />
     </ReactLenis>

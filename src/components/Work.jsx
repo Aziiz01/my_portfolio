@@ -1,25 +1,22 @@
 import { motion } from 'framer-motion';
 import { workProjects } from '../data/workProjects';
 import { aloAloo } from '../data/aloAloo';
+import { realtimeAssistantFeatured } from '../data/realtimeAssistantFeatured';
 import FlagshipProject from './work/FlagshipProject';
+import './work/earlier-work.css';
 
-// The flagship case study is 01; grid cards continue the numbering after it.
-const FLAGSHIP_COUNT = 1;
+// Featured case studies, in display order; numbered 01, 02, …
+const FEATURED_PROJECTS = [realtimeAssistantFeatured, aloAloo];
 const formatProjectNumber = (n) => String(n).padStart(2, '0');
 
-// Internal links (case study pages) open in the same tab; everything else opens a new one.
-const isInternalLink = (href) => href.startsWith('/');
-const externalLinkProps = { target: '_blank', rel: 'noopener noreferrer' };
-const getLinkProps = (href) => (isInternalLink(href) ? {} : externalLinkProps);
-
-const containerVariants = {
+const listVariants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
+  show: { transition: { staggerChildren: 0.06 } },
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 32 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+const rowVariants = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
 };
 
 const Work = () => {
@@ -40,151 +37,51 @@ const Work = () => {
             Selected work
           </h2>
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.875rem', color: 'var(--text-muted)', maxWidth: '52ch', lineHeight: 1.7 }}>
-            End-to-end builds — backends, full-stack apps, deployable frontends. Each is a
-            snapshot of the problem, stack, and outcome.
+            Products I built end to end that are live today, then earlier work.
           </p>
         </motion.div>
 
-        {/* Flagship case study */}
-        <FlagshipProject project={aloAloo} number={formatProjectNumber(1)} />
-
-        <div
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.6875rem',
-            letterSpacing: '0.18em',
-            textTransform: 'uppercase',
-            color: 'var(--text-muted)',
-            opacity: 0.6,
-            marginTop: '64px',
-            marginBottom: '20px',
-          }}
-        >
-          {'// more projects'}
+        {/* Featured case studies */}
+        <div className="featured-list">
+          {FEATURED_PROJECTS.map((project, index) => (
+            <FlagshipProject
+              key={project.id}
+              project={project}
+              number={formatProjectNumber(index + 1)}
+            />
+          ))}
         </div>
 
-        {/* Projects grid */}
-        <motion.div
-          variants={containerVariants}
+        {/* Earlier work: compact list */}
+        <h3 id="earlier-work" className="earlier-work__label">
+          {'// earlier work'}
+        </h3>
+
+        <motion.ul
+          className="earlier-work"
+          aria-labelledby="earlier-work"
+          variants={listVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.05 }}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
-            gap: '20px',
-          }}
+          viewport={{ once: true, amount: 0.1 }}
         >
-          {workProjects.map((project, index) => (
-            <motion.article
-              key={project.title}
-              variants={cardVariants}
-              className="project-card"
-              style={{ cursor: 'default' }}
-            >
-              {/* Project number */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '16px',
-                  right: '16px',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.625rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.15em',
-                  color: 'var(--accent-cyan)',
-                  opacity: 0.5,
-                  zIndex: 1,
-                }}
+          {workProjects.map((project) => (
+            <motion.li key={project.title} variants={rowVariants} className="earlier-work__row">
+              <span className="earlier-work__name">{project.title}</span>
+              <span className="earlier-work__summary">{project.summary}</span>
+              <a
+                href={project.projectLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="earlier-work__link"
+                aria-label={`${project.title}: ${project.linkLabel} (opens in a new tab)`}
               >
-                {formatProjectNumber(index + FLAGSHIP_COUNT + 1)}
-              </div>
-
-              {/* Image */}
-              <div className="project-card__img-wrap">
-                <a
-                  href={project.projectLink}
-                  {...getLinkProps(project.projectLink)}
-                  aria-label={`${project.title} — open project`}
-                  tabIndex={-1}
-                >
-                  <img
-                    src={project.imgSrc}
-                    alt=""
-                    loading="lazy"
-                    style={project.imgStyle}
-                  />
-                </a>
-              </div>
-
-              {/* Content */}
-              <div style={{ padding: '20px 22px 22px' }}>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '1.0625rem',
-                    fontWeight: 700,
-                    color: 'var(--text-primary)',
-                    marginBottom: '8px',
-                    letterSpacing: '-0.01em',
-                  }}
-                >
-                  {project.title}
-                </h3>
-
-                <p
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.8125rem',
-                    color: 'var(--text-muted)',
-                    lineHeight: 1.7,
-                    marginBottom: '16px',
-                    display: '-webkit-box',
-                    WebkitLineClamp: 3,
-                    WebkitBoxOrient: 'vertical',
-                    overflow: 'hidden',
-                  }}
-                >
-                  {project.description}
-                </p>
-
-                {/* Tags */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '18px' }}>
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="tech-tag">{tag}</span>
-                  ))}
-                </div>
-
-                {/* CTA */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 14px' }}>
-                  <a
-                    href={project.projectLink}
-                    {...getLinkProps(project.projectLink)}
-                    className="btn btn-outline"
-                    style={{ height: '36px', fontSize: '0.75rem', padding: '0 14px' }}
-                  >
-                    {project.linkLabel}
-                    <span className="material-symbols-rounded" style={{ fontSize: '14px' }} aria-hidden>
-                      {isInternalLink(project.projectLink) ? 'arrow_forward' : 'arrow_outward'}
-                    </span>
-                  </a>
-                  {project.note && (
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.6875rem',
-                        letterSpacing: '0.04em',
-                        color: 'rgba(136,136,136,0.7)',
-                      }}
-                    >
-                      {project.note}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </motion.article>
+                {project.linkLabel}
+                <span className="material-symbols-rounded" aria-hidden>arrow_outward</span>
+              </a>
+            </motion.li>
           ))}
-        </motion.div>
+        </motion.ul>
 
       </div>
     </section>

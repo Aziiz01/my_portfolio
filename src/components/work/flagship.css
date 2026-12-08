@@ -1,5 +1,5 @@
 /* ------------------------------------------ *\
- * FLAGSHIP CASE STUDY (Work section, project 01)
+ * FEATURED CASE STUDIES (Work section, 01 and 02)
 \* ------------------------------------------ */
 
 .flagship {
@@ -229,6 +229,41 @@
   }
 }
 
+/* Video variant: 16:7 product loop. On desktop the intro splits 50/50 so the loop reads at size. */
+.flagship__brand--video {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  background: var(--bg-surface-2);
+}
+
+.flagship__brand--video video,
+.flagship__brand--video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .flagship__intro--video {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .flagship__brand--video {
+    align-self: center;
+    min-height: 0;
+  }
+}
+
+.flagship__note {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: rgba(136,136,136,0.7);
+}
+
 /* Traction strip --------------------------- */
 .flagship__traction { margin-bottom: 40px; }
 
@@ -290,6 +325,12 @@
 @media (min-width: 640px) {
   .flagship__metric-value { font-size: clamp(1.5rem, 3.8vw, 2.75rem); }
 }
+/* Long values (e.g. a date) at 80% so they fit the same cell */
+.flagship__metric-value--long { font-size: calc(clamp(1.375rem, 7vw, 2.25rem) * 0.8); }
+@media (min-width: 640px) {
+  .flagship__metric-value--long { font-size: calc(clamp(1.5rem, 3.8vw, 2.75rem) * 0.8); }
+}
+
 .flagship__metric-label {
   font-family: var(--font-mono);
   font-size: 0.625rem;

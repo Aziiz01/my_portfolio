@@ -29,7 +29,7 @@ export const realtimeAssistant = {
 
   // TODO: update these numbers as the product grows (value = big text, label = small caption).
   results: [
-    { value: '~25', label: 'signups' },
+    { value: '~40', label: 'signups' },
     { value: 'First', label: 'paying customers' },
     { value: 'Solo', label: 'product → code → marketing' },
   ],
